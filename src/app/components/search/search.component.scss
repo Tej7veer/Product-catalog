@@ -1,0 +1,227 @@
+/* ===== DESIGN: Clean industrial utilitarian, slate + amber accent ===== */
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;700;800&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.page {
+  min-height: 100vh;
+  background: #0f1117;
+  color: #e8e8e0;
+  font-family: 'Syne', sans-serif;
+}
+
+.top-bar {
+  padding: 1.2rem 2.5rem;
+  border-bottom: 1px solid #2a2a35;
+  display: flex;
+  align-items: center;
+  .logo { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.04em; color: #f5c542; }
+}
+
+.content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+}
+
+.page-title {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 2rem;
+  letter-spacing: -0.02em;
+}
+
+/* Search Form */
+.search-form {
+  background: #16181f;
+  border: 1px solid #2a2a35;
+  border-radius: 10px;
+  padding: 1.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 1.2rem;
+  margin-bottom: 1.2rem;
+  flex-wrap: wrap;
+  &:last-child { margin-bottom: 0; }
+}
+
+.field {
+  flex: 1;
+  min-width: 160px;
+  label {
+    display: block;
+    font-size: 0.72rem;
+    font-family: 'DM Mono', monospace;
+    color: #888;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  input, select {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    background: #0f1117;
+    border: 1px solid #2a2a35;
+    border-radius: 6px;
+    color: #e8e8e0;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.2s;
+    &:focus { border-color: #f5c542; }
+    option { background: #16181f; }
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-end;
+  label { visibility: hidden; }
+}
+
+.btn-primary {
+  padding: 0.6rem 1.6rem;
+  background: #f5c542;
+  color: #0f1117;
+  border: none;
+  border-radius: 6px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  &:hover { opacity: 0.85; }
+}
+
+.btn-secondary {
+  padding: 0.6rem 1.2rem;
+  background: transparent;
+  color: #888;
+  border: 1px solid #2a2a35;
+  border-radius: 6px;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+  &:hover { color: #e8e8e0; border-color: #555; }
+}
+
+/* Results */
+.loading {
+  text-align: center;
+  color: #888;
+  padding: 3rem;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.1em;
+}
+
+.result-count {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.78rem;
+  color: #666;
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.06em;
+}
+
+.no-results {
+  color: #666;
+  font-size: 0.95rem;
+  padding: 2rem;
+  text-align: center;
+  border: 1px dashed #2a2a35;
+  border-radius: 10px;
+}
+
+/* Product Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.2rem;
+}
+
+.product-card {
+  background: #16181f;
+  border: 1px solid #2a2a35;
+  border-radius: 10px;
+  padding: 1.2rem 1.4rem;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s;
+  &:hover {
+    border-color: #f5c542;
+    transform: translateY(-2px);
+  }
+}
+
+.card-header { margin-bottom: 0.6rem; }
+
+.category-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f5c542;
+  background: rgba(245, 197, 66, 0.1);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+
+.product-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.2rem;
+}
+
+.product-brand {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: #666;
+  margin-bottom: 0.6rem;
+}
+
+.product-desc {
+  font-size: 0.82rem;
+  color: #888;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.price {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #f5c542;
+  font-family: 'DM Mono', monospace;
+}
+
+.stock {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: #4ade80;
+  &.low { color: #f87171; }
+}
+
+.btn-details {
+  width: 100%;
+  padding: 0.55rem;
+  background: transparent;
+  border: 1px solid #2a2a35;
+  border-radius: 6px;
+  color: #888;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  &:hover { background: #f5c542; color: #0f1117; border-color: #f5c542; font-weight: 700; }
+}

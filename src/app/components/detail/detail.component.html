@@ -1,0 +1,78 @@
+<div class="page">
+  <header class="top-bar">
+    <span class="logo">🛍 ProductCatalog</span>
+    <button class="btn-back" (click)="goBack()">← Back to Search</button>
+  </header>
+
+  <main class="content">
+    <div class="loading" *ngIf="isLoading">Loading product details...</div>
+
+    <div class="error-box" *ngIf="errorMessage">
+      <p>⚠️ {{ errorMessage }}</p>
+      <button class="btn-primary" (click)="goBack()">Go Back</button>
+    </div>
+
+    <div class="detail-layout" *ngIf="product && !isLoading && !errorMessage">
+      <div class="breadcrumb">
+        <span (click)="goBack()" class="crumb-link">Search</span>
+        <span class="sep">›</span>
+        <span>{{ product.name }}</span>
+      </div>
+
+      <div class="detail-card">
+        <div class="detail-left">
+          <span class="category-tag">{{ product.category }}</span>
+          <h1 class="product-name">{{ product.name }}</h1>
+          <p class="product-brand">by {{ product.brand }}</p>
+
+          <div class="price-block">
+            <span class="price">€{{ product.price | number:'1.2-2' }}</span>
+          </div>
+
+          <p class="description">{{ product.description }}</p>
+
+          <div class="stock-bar">
+            <span class="stock-label">STOCK</span>
+            <span class="stock-value" [class.low]="product.stock < 30">
+              {{ product.stock }} units available
+            </span>
+          </div>
+        </div>
+
+        <div class="detail-right">
+          <h3 class="specs-title">Specifications</h3>
+          <table class="specs-table">
+            <tr>
+              <td class="spec-key">Product ID</td>
+              <td class="spec-val">#{{ product.id }}</td>
+            </tr>
+            <tr>
+              <td class="spec-key">Name</td>
+              <td class="spec-val">{{ product.name }}</td>
+            </tr>
+            <tr>
+              <td class="spec-key">Brand</td>
+              <td class="spec-val">{{ product.brand }}</td>
+            </tr>
+            <tr>
+              <td class="spec-key">Category</td>
+              <td class="spec-val">{{ product.category }}</td>
+            </tr>
+            <tr>
+              <td class="spec-key">Price</td>
+              <td class="spec-val">€{{ product.price | number:'1.2-2' }}</td>
+            </tr>
+            <tr>
+              <td class="spec-key">Stock</td>
+              <td class="spec-val">{{ product.stock }} units</td>
+            </tr>
+            <tr>
+              <td class="spec-key">Release Date</td>
+              <td class="spec-val">{{ product.releaseDate }}</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

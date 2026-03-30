@@ -1,0 +1,12 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background: #0d0f16;
+  color: #dde0f0;
+  font-family: 'Syne', sans-serif;
+}

@@ -1,0 +1,79 @@
+<div class="page">
+  <header class="top-bar">
+    <span class="logo">🛍 ProductCatalog</span>
+  </header>
+
+  <main class="content">
+    <h1 class="page-title">Search Products</h1>
+
+    <!-- Search Form -->
+    <form class="search-form" (ngSubmit)="onSearch()">
+      <div class="form-row">
+        <div class="field">
+          <label>Product Name</label>
+          <input type="text" [(ngModel)]="criteria.name" name="name" placeholder="e.g. Laptop" />
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <select [(ngModel)]="criteria.category" name="category">
+            <option value="">All Categories</option>
+            <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Brand</label>
+          <input type="text" [(ngModel)]="criteria.brand" name="brand" placeholder="e.g. TechBrand" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Min Price (€)</label>
+          <input type="number" [(ngModel)]="criteria.minPrice" name="minPrice" placeholder="0" min="0" />
+        </div>
+        <div class="field">
+          <label>Max Price (€)</label>
+          <input type="number" [(ngModel)]="criteria.maxPrice" name="maxPrice" placeholder="9999" min="0" />
+        </div>
+        <div class="field actions">
+          <button type="submit" class="btn-primary">Search</button>
+          <button type="button" class="btn-secondary" (click)="onReset()">Reset</button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Loading State -->
+    <div class="loading" *ngIf="isLoading">Loading...</div>
+
+    <!-- Error State -->
+    <div class="error-box" *ngIf="errorMessage && !isLoading">
+      ⚠️ {{ errorMessage }}
+    </div>
+
+    <!-- Results -->
+    <div class="results" *ngIf="!isLoading && hasSearched && !errorMessage">
+      <p class="result-count">{{ results.length }} product(s) found</p>
+
+      <div class="no-results" *ngIf="results.length === 0">
+        No products match your criteria. Try adjusting your search.
+      </div>
+
+      <div class="product-grid" *ngIf="results.length > 0">
+        <div class="product-card" *ngFor="let product of results; trackBy: trackById" (click)="goToDetail(product.id)">
+          <div class="card-header">
+            <span class="category-tag">{{ product.category }}</span>
+          </div>
+          <h3 class="product-name">{{ product.name }}</h3>
+          <p class="product-brand">{{ product.brand }}</p>
+          <p class="product-desc">{{ product.description | slice:0:80 }}...</p>
+          <div class="card-footer">
+            <span class="price">€{{ product.price | number:'1.2-2' }}</span>
+            <span class="stock" [class.low]="product.stock < 30">
+              {{ product.stock }} in stock
+            </span>
+          </div>
+          <button class="btn-details">View Details →</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
